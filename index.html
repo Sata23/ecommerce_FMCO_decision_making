@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Commerce IQ Profit Optimizer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17201c;
+        --muted: #65706a;
+        --paper: #f4f7f4;
+        --surface: #ffffff;
+        --line: #dbe4dd;
+        --nav: #101f1a;
+        --green: #167056;
+        --green-soft: #ddf1ea;
+        --blue: #285f86;
+        --blue-soft: #dcecf6;
+        --gold: #9b6a15;
+        --gold-soft: #f5e8cb;
+        --red: #ad4053;
+        --red-soft: #f6dce2;
+        --violet: #66559c;
+        --violet-soft: #e7e3f4;
+        --shadow: 0 20px 60px rgba(20, 36, 30, 0.12);
+        --radius: 8px;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      select,
+      input[type="range"] {
+        cursor: pointer;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 272px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 22px;
+        background:
+          linear-gradient(180deg, rgba(16, 31, 26, 0.96), rgba(16, 31, 26, 1)),
+          radial-gradient(circle at 16% 8%, rgba(155, 106, 21, 0.34), transparent 32%);
+        color: #eef6f2;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.08);
+        font-weight: 900;
+      }
+
+      .brand strong,
+      .brand span,
+      .nav-meta span {
+        display: block;
+      }
+
+      .brand span,
+      .nav-meta span,
+      .side-card span {
+        color: rgba(238, 246, 242, 0.72);
+        font-size: 0.84rem;
+      }
+
+      .nav-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .nav-button {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        align-items: center;
+        min-height: 44px;
+        width: 100%;
+        padding: 8px 10px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: rgba(238, 246, 242, 0.78);
+        text-align: left;
+      }
+
+      .nav-button.active,
+      .nav-button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+      }
+
+      .side-card {
+        margin-top: auto;
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .side-card strong {
+        display: block;
+        margin: 6px 0 2px;
+        color: #ffffff;
+        font-size: 2.25rem;
+        line-height: 1;
+      }
+
+      .main {
+        display: grid;
+        gap: 18px;
+        align-content: start;
+        padding: 26px;
+      }
+
+      .topbar,
+      .control-strip,
+      .workspace,
+      .metric-card,
+      .panel,
+      .signal-card,
+      .recommendation-card,
+      .sku-card,
+      .copilot-card,
+      .guardrail-card,
+      .event-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        color: var(--green);
+        font-size: 0.74rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 0;
+        font-size: clamp(1.55rem, 2.35vw, 2.45rem);
+        line-height: 1.08;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: 1.12rem;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+
+      .top-actions,
+      .button-row,
+      .tab-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .icon-button,
+      .primary-button,
+      .secondary-button,
+      .chip-button {
+        min-height: 40px;
+        border-radius: var(--radius);
+      }
+
+      .icon-button {
+        width: 42px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .primary-button,
+      .secondary-button,
+      .chip-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 14px;
+        white-space: nowrap;
+      }
+
+      .primary-button {
+        border: 1px solid var(--green);
+        background: var(--green);
+        color: #fff;
+      }
+
+      .secondary-button,
+      .chip-button {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .chip-button.active {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-weight: 800;
+      }
+
+      .control-strip {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(190px, 1fr) minmax(170px, 0.85fr);
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .field span,
+      .range-field span {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      select {
+        width: 100%;
+        min-height: 42px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+        color: var(--ink);
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--green);
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+        background: #ecf2ef;
+      }
+
+      .left-rail,
+      .active-panel {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metric-card {
+        padding: 14px;
+      }
+
+      .metric-card span,
+      .signal-card span,
+      .recommendation-card span,
+      .sku-card span,
+      .guardrail-card span,
+      .event-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 800;
+      }
+
+      .metric-card strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 1.45rem;
+        line-height: 1.05;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 0.76rem;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .status-pill.warn {
+        background: var(--gold-soft);
+        color: var(--gold);
+      }
+
+      .status-pill.risk {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .flow-list,
+      .guardrail-list,
+      .scenario-list {
+        display: grid;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .flow-list li,
+      .guardrail-list li,
+      .scenario-list li {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: var(--muted);
+        line-height: 1.42;
+      }
+
+      .flow-list b,
+      .guardrail-list b,
+      .scenario-list b {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 0.78rem;
+      }
+
+      .signal-grid,
+      .recommendation-grid,
+      .sku-grid,
+      .guardrail-grid,
+      .event-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .signal-grid,
+      .recommendation-grid,
+      .guardrail-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .sku-grid,
+      .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .signal-card,
+      .recommendation-card,
+      .sku-card,
+      .copilot-card,
+      .guardrail-card,
+      .event-card {
+        padding: 14px;
+      }
+
+      .signal-card p,
+      .recommendation-card p,
+      .sku-card p,
+      .copilot-card p,
+      .guardrail-card p,
+      .event-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .signal-card.intent {
+        border-color: #c6ded7;
+        background: var(--green-soft);
+      }
+
+      .signal-card.price {
+        border-color: #c6dcea;
+        background: var(--blue-soft);
+      }
+
+      .signal-card.promo {
+        border-color: #e4d0a4;
+        background: var(--gold-soft);
+      }
+
+      .score-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      meter {
+        width: 100%;
+        height: 14px;
+      }
+
+      .price-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      .price-table th,
+      .price-table td {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .price-table th {
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+      }
+
+      .price-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .delta-up {
+        color: var(--green);
+        font-weight: 900;
+      }
+
+      .delta-down {
+        color: var(--red);
+        font-weight: 900;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 180px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: var(--ink);
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .mini-chart {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 7px;
+        align-items: end;
+        min-height: 112px;
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fbfcfb;
+      }
+
+      .bar {
+        border-radius: 6px 6px 0 0;
+        background: linear-gradient(180deg, #2f7f67, #9fcdbd);
+      }
+
+      .bar:nth-child(2n) {
+        background: linear-gradient(180deg, #2d6788, #b6d4e5);
+      }
+
+      .ab-row {
+        display: grid;
+        grid-template-columns: minmax(90px, 0.7fr) minmax(110px, 1fr) minmax(110px, 1fr) minmax(110px, 1fr);
+        gap: 8px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ab-row:last-child {
+        border-bottom: 0;
+      }
+
+      .ab-row strong {
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 1100px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: sticky;
+          top: 0;
+          z-index: 2;
+          display: grid;
+          grid-template-columns: auto 1fr auto;
+          align-items: center;
+          padding: 14px;
+        }
+
+        .nav-list {
+          display: flex;
+          overflow-x: auto;
+        }
+
+        .nav-button {
+          grid-template-columns: 24px max-content;
+          width: auto;
+          min-width: max-content;
+        }
+
+        .side-card {
+          margin: 0;
+        }
+
+        .workspace,
+        .control-strip,
+        .signal-grid,
+        .recommendation-grid,
+        .guardrail-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .main {
+          padding: 14px;
+        }
+
+        .topbar,
+        .section-title {
+          display: grid;
+        }
+
+        .top-actions {
+          align-items: stretch;
+        }
+
+        .primary-button {
+          flex: 1;
+        }
+
+        .sidebar {
+          grid-template-columns: 1fr;
+        }
+
+        .side-card {
+          display: none;
+        }
+
+        .metric-grid,
+        .sku-grid,
+        .event-grid,
+        .ab-row {
+          grid-template-columns: 1fr;
+        }
+
+        .price-table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Commerce intelligence navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CI</span>
+          <div>
+            <strong>Commerce IQ</strong>
+            <span>Profit optimizer</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-button active" type="button" data-view="cockpit"><span aria-hidden="true">◧</span>Cockpit</button>
+          <button class="nav-button" type="button" data-view="pricing"><span aria-hidden="true">◇</span>Pricing</button>
+          <button class="nav-button" type="button" data-view="promotion"><span aria-hidden="true">▣</span>Promotion ROI</button>
+          <button class="nav-button" type="button" data-view="demand"><span aria-hidden="true">⌁</span>Demand Sensing</button>
+          <button class="nav-button" type="button" data-view="copilot"><span aria-hidden="true">□</span>Copilot</button>
+        </nav>
+        <div class="side-card">
+          <span>Target outcome</span>
+          <strong id="sideMetric">+8.4%</strong>
+          <span>gross-margin lift in selected scenario</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">E-commerce and FMCG AI decision engine</p>
+            <h1>Personalization, Pricing, Trade Promotion and Profit Optimizer</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="refreshBtn" type="button" title="Refresh intelligence" aria-label="Refresh intelligence">↻</button>
+            <button class="primary-button" id="approveBtn" type="button">Approve Scenario</button>
+          </div>
+        </header>
+
+        <section class="control-strip" aria-label="Scenario controls">
+          <label class="field">
+            <span>Category</span>
+            <select id="categorySelect">
+              <option value="beverages">Beverages</option>
+              <option value="beauty">Beauty and personal care</option>
+              <option value="pantry">Pantry staples</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Commercial objective</span>
+            <select id="objectiveSelect">
+              <option value="margin">Protect gross margin</option>
+              <option value="conversion">Lift conversion and AOV</option>
+              <option value="inventory">Clear inventory risk</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>AI model lane</span>
+            <select id="modelSelect">
+              <option value="guarded">Guarded LightGBM + recommender</option>
+              <option value="realtime">Real-time intent personalization</option>
+              <option value="promo">Promotion ROI optimizer</option>
+            </select>
+          </label>
+          <label class="range-field">
+            <span>Margin floor <b id="floorLabel">24%</b></span>
+            <input id="marginFloor" type="range" min="18" max="36" value="24">
+          </label>
+        </section>
+
+        <section class="workspace">
+          <div class="left-rail">
+            <section class="metric-grid" aria-label="Business impact metrics">
+              <article class="metric-card">
+                <span>Conversion/AOV</span>
+                <strong id="conversionMetric">+9.8%</strong>
+              </article>
+              <article class="metric-card">
+                <span>Promo waste</span>
+                <strong id="wasteMetric">-18%</strong>
+              </article>
+              <article class="metric-card">
+                <span>GM impact</span>
+                <strong id="gmMetric">+3.1 pts</strong>
+              </article>
+              <article class="metric-card">
+                <span>Stockout risk</span>
+                <strong id="stockoutMetric">Low</strong>
+              </article>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Architecture</p>
+                  <h2>AI Operating Flow</h2>
+                </div>
+              </div>
+              <ol class="flow-list">
+                <li><b>1</b><span>Capture clickstream, search, cart, purchase, POS, inventory, and competitor signals.</span></li>
+                <li><b>2</b><span>Build Feast features, SKU embeddings, elasticity scores, promo flags, and demand curves.</span></li>
+                <li><b>3</b><span>Score recommendations, prices, promotions, replenishment, and assortment actions.</span></li>
+                <li><b>4</b><span>Apply legal, fairness, brand, margin, inventory, and cannibalization guardrails.</span></li>
+              </ol>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Deployment stack</p>
+                  <h2>AI-ready services</h2>
+                </div>
+              </div>
+              <ul class="scenario-list">
+                <li><b>API</b><span>FastAPI recommendation and pricing endpoints.</span></li>
+                <li><b>ML</b><span>LightGBM, XGBoost, TensorFlow Recommenders, Vertex AI, SageMaker, Azure ML.</span></li>
+                <li><b>Data</b><span>BigQuery, Snowflake, Kafka, Redis, dbt, Pinecone, LangChain.</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="active-panel" id="cockpitView" data-panel="cockpit">
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Intent + recommendation + price + promo</p>
+                  <h2>AI Decision Cockpit</h2>
+                </div>
+                <span class="status-pill" id="confidencePill">92% confidence</span>
+              </div>
+              <div class="signal-grid" id="signalGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Personalized commercial actions</p>
+                  <h2>Next Best Revenue and Margin Moves</h2>
+                </div>
+                <span class="status-pill warn" id="guardrailPill">Guardrails active</span>
+              </div>
+              <div class="recommendation-grid" id="recommendationGrid"></div>
+            </section>
+          </section>
+
+          <section class="active-panel hidden" id="pricingView" data-panel="pricing">
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Dynamic pricing</p>
+                  <h2>Elasticity, Competitor Match and Margin Floors</h2>
+                </div>
+                <span class="status-pill" id="pricingStatus">Compliant</span>
+              </div>
+              <table class="price-table" aria-label="Pricing recommendations">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Current</th>
+                    <th>AI price</th>
+                    <th>Reason</th>
+                    <th>GM%</th>
+                  </tr>
+                </thead>
+                <tbody id="pricingRows"></tbody>
+              </table>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Controls</p>
+                  <h2>Pricing Guardrails</h2>
+                </div>
+              </div>
+              <div class="guardrail-grid" id="pricingGuardrails"></div>
+            </section>
+          </section>
+
+          <section class="active-panel hidden" id="promotionView" data-panel="promotion">
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Trade promotion optimizer</p>
+                  <h2>Uplift, Cannibalization and Vendor Funding</h2>
+                </div>
+                <span class="status-pill" id="roiPill">ROI positive</span>
+              </div>
+              <div class="sku-grid" id="promoGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">A/B testing</p>
+                  <h2>Experiment Dashboard</h2>
+                </div>
+              </div>
+              <div id="abDashboard"></div>
+            </section>
+          </section>
+
+          <section class="active-panel hidden" id="demandView" data-panel="demand">
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">FMCG demand sensing</p>
+                  <h2>SKU, Store and Channel Forecast</h2>
+                </div>
+                <span class="status-pill warn" id="forecastPill">Weather/event aware</span>
+              </div>
+              <div class="event-grid" id="demandGrid"></div>
+              <div class="mini-chart" id="miniChart" aria-label="Seven day demand index"></div>
+            </section>
+          </section>
+
+          <section class="active-panel hidden" id="copilotView" data-panel="copilot">
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Category manager copilot</p>
+                  <h2>Explainable Decision Brief</h2>
+                </div>
+                <span class="status-pill" id="approvalState">Draft</span>
+              </div>
+              <article class="copilot-card">
+                <textarea id="copilotDraft" aria-label="Category manager brief"></textarea>
+                <div class="button-row" style="margin-top: 10px;">
+                  <button class="secondary-button" id="rewriteBtn" type="button">Rewrite for CFO</button>
+                  <button class="secondary-button" id="addRiskBtn" type="button">Add Risk Notes</button>
+                </div>
+              </article>
+            </section>
+
+            <section class="panel">
+              <div class="section-title">
+                <div>
+                  <p class="eyebrow">Auditability</p>
+                  <h2>AI Decision Log</h2>
+                </div>
+              </div>
+              <div class="event-grid" id="auditLog"></div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const scenarios = {
+        beverages: {
+          name: "Beverages",
+          side: "+8.4%",
+          metrics: ["+9.8%", "-18%", "+3.1 pts", "Low"],
+          confidence: "92% confidence",
+          signals: [
+            ["High replenishment intent", "Searches for sparkling water and repeat-cart behavior are up 24% in metro stores.", "intent"],
+            ["Competitor price pressure", "Two top SKUs are 4-6% above local competitor index, but margin floor remains safe.", "price"],
+            ["Promotion conflict detected", "Weekend beverage promo overlaps with vendor-funded bundle and may cannibalize multipacks.", "promo"]
+          ],
+          recommendations: [
+            ["Bundle", "Create hydration bundle: sparkling water + electrolyte sachets + reusable bottle.", 83],
+            ["Substitute", "When premium cola is out of stock, recommend mid-tier multipack with higher vendor contribution.", 76],
+            ["Replenishment", "Trigger 21-day reminder for repeat buyers with personalized coupon capped by margin floor.", 88]
+          ],
+          pricing: [
+            ["Sparkling Water 12pk", "$8.99", "$8.79", "Match competitor zone while preserving 26% GM.", "26.0%"],
+            ["Electrolyte Sachet", "$5.49", "$5.69", "Elasticity supports increase during heat-wave demand.", "31.4%"],
+            ["Premium Cola 6pk", "$6.99", "$6.99", "Hold price due to brand constraint and stockout risk.", "24.8%"]
+          ],
+          promos: [
+            ["Vendor-funded hydration bundle", "Predicted uplift 14.2%, cannibalization 3.1%, ROI 2.8x."],
+            ["Cancel blanket 20% discount", "Low incremental lift and high margin leakage versus targeted reminder."],
+            ["Shift media spend", "Move 18% budget to metro stores with weather-driven demand spike."]
+          ],
+          demand: [
+            ["Heat-wave signal", "Weather feed raises electrolyte and water demand forecast for 6 metro clusters."],
+            ["Distributor risk", "Two warehouses fall below 4 days of cover by Friday without replenishment."],
+            ["Social trend", "Functional hydration mentions are rising, but premium cola sentiment is flat."],
+            ["Replenishment action", "Move 8,400 units from low-velocity stores to metro dark stores."]
+          ],
+          chart: [44, 52, 61, 72, 88, 79, 67],
+          brief: "Beverages scenario: prioritize margin-safe personalization over blanket discounting. The AI recommends a hydration bundle, selective competitor matching for sparkling water, a price lift for electrolyte sachets where elasticity is favorable, and a targeted replenishment reminder. Promotion ROI improves by avoiding cannibalizing weekend discounts and shifting spend to weather-affected metro clusters."
+        },
+        beauty: {
+          name: "Beauty and personal care",
+          side: "+6.9%",
+          metrics: ["+12.6%", "-14%", "+2.4 pts", "Medium"],
+          confidence: "89% confidence",
+          signals: [
+            ["Routine-building intent", "Customers browsing cleanser show high next-likely need for serum and sunscreen.", "intent"],
+            ["Premium elasticity", "Selected serum SKUs can absorb 3% price lift with minimal conversion loss.", "price"],
+            ["Assortment localization", "Regional demand favors fragrance-free products and smaller pack sizes.", "promo"]
+          ],
+          recommendations: [
+            ["Complement", "Recommend sunscreen after cleanser purchase with skin-type segment filter.", 84],
+            ["Premium swap", "Offer margin-accretive serum substitute when hero SKU is out of stock.", 72],
+            ["Replenishment", "Send 45-day reminder for moisturizer repeat buyers.", 79]
+          ],
+          pricing: [
+            ["Daily Sunscreen SPF50", "$14.99", "$14.49", "Temporary match for competitor campaign.", "28.7%"],
+            ["Vitamin C Serum", "$21.99", "$22.69", "Premium demand supports controlled lift.", "36.2%"],
+            ["Gentle Cleanser", "$9.49", "$9.49", "Hold due to basket-entry role.", "25.1%"]
+          ],
+          promos: [
+            ["Routine starter kit", "Predicted uplift 11.5%, cannibalization 4.8%, ROI 2.1x."],
+            ["Vendor co-op sunscreen push", "Funding covers 42% of markdown; target only high-intent segments."],
+            ["Avoid broad serum discount", "High cannibalization against premium SKU and weak incremental GM."]
+          ],
+          demand: [
+            ["Holiday event", "Gift-kit searches rise before festival week."],
+            ["Return risk", "Shade mismatch returns remain high in cosmetics; suppress aggressive bundles."],
+            ["Store cluster", "Urban stores need 22% more fragrance-free inventory."],
+            ["Replenishment action", "Pull forward sunscreen replenishment by 5 days."]
+          ],
+          chart: [38, 45, 49, 57, 65, 72, 69],
+          brief: "Beauty scenario: build personalized routines while protecting premium margin. The AI recommends cleanser-to-sunscreen complements, controlled serum price lift, targeted vendor-funded sunscreen promotion, and local assortment actions for fragrance-free products."
+        },
+        pantry: {
+          name: "Pantry staples",
+          side: "+5.7%",
+          metrics: ["+7.1%", "-22%", "+2.0 pts", "High"],
+          confidence: "87% confidence",
+          signals: [
+            ["Bulk basket intent", "Large family baskets show high probability of rice, oil, flour, and detergent bundles.", "intent"],
+            ["Margin-floor pressure", "Commodity price movement makes blanket price matching unsafe for oil SKUs.", "price"],
+            ["Stockout exposure", "Distributor data shows replenishment gap for 5kg rice in suburban stores.", "promo"]
+          ],
+          recommendations: [
+            ["Bundle", "Promote family pantry bundle only where inventory cover exceeds 9 days.", 77],
+            ["Substitute", "Recommend private-label flour when national brand is below service level.", 81],
+            ["Markdown timing", "Delay oil markdown until vendor funding clears margin floor.", 69]
+          ],
+          pricing: [
+            ["Basmati Rice 5kg", "$12.99", "$13.19", "Inventory-aware increase protects stock and GM.", "24.3%"],
+            ["Sunflower Oil 1L", "$4.79", "$4.79", "Hold until vendor funding confirmed.", "21.1%"],
+            ["Private Label Flour", "$3.49", "$3.39", "Small markdown clears excess without breaching floor.", "25.6%"]
+          ],
+          promos: [
+            ["Family pantry bundle", "Predicted uplift 8.8%, cannibalization 2.7%, ROI 1.9x."],
+            ["Suppress oil discount", "Below margin floor without vendor contribution."],
+            ["Private-label flour markdown", "Clears excess inventory with positive GM contribution."]
+          ],
+          demand: [
+            ["Holiday stock build", "Rice and oil demand forecast rises for suburban stores."],
+            ["Distributor delay", "North warehouse reports 2-day delay for rice replenishment."],
+            ["Inventory risk", "Private-label flour has 38 days of cover in three clusters."],
+            ["Replenishment action", "Prioritize rice allocation to stores with highest basket attachment."]
+          ],
+          chart: [55, 59, 63, 70, 82, 91, 86],
+          brief: "Pantry scenario: avoid revenue-only optimization. The AI recommends inventory-aware rice pricing, suppression of unfunded oil discounts, a targeted pantry bundle only where cover is sufficient, and markdown timing for private-label flour to improve inventory velocity."
+        }
+      };
+
+      const objectiveNudges = {
+        margin: "Margin objective applied: recommendations are filtered by GM%, vendor contribution, and pricing floors.",
+        conversion: "Conversion objective applied: intent, basket size, and repeat-purchase likelihood are weighted higher.",
+        inventory: "Inventory objective applied: stockout risk, dead stock, and markdown timing are weighted higher."
+      };
+
+      const state = {
+        category: "beverages",
+        objective: "margin",
+        floor: 24,
+        approved: false,
+        audit: []
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function addAudit(message) {
+        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        state.audit.unshift({ stamp, message });
+        state.audit = state.audit.slice(0, 6);
+        renderAudit();
+      }
+
+      function render() {
+        const s = scenarios[state.category];
+        $("sideMetric").textContent = s.side;
+        $("conversionMetric").textContent = s.metrics[0];
+        $("wasteMetric").textContent = s.metrics[1];
+        $("gmMetric").textContent = s.metrics[2];
+        $("stockoutMetric").textContent = s.metrics[3];
+        $("confidencePill").textContent = s.confidence;
+        $("floorLabel").textContent = `${state.floor}%`;
+        $("copilotDraft").value = `${s.brief}\n\n${objectiveNudges[state.objective]}\n\nRequired controls: legal and fairness review, brand price rules, margin floor validation, cannibalization check, and auditable approval before production activation.`;
+
+        $("signalGrid").innerHTML = s.signals.map(([title, body, tone]) => `
+          <article class="signal-card ${tone}">
+            <span>${tone === "intent" ? "Customer Intent Engine" : tone === "price" ? "Dynamic Pricing" : "Trade Promotion"}</span>
+            <h3>${title}</h3>
+            <p>${body}</p>
+          </article>
+        `).join("");
+
+        $("recommendationGrid").innerHTML = s.recommendations.map(([title, body, score]) => `
+          <article class="recommendation-card">
+            <span>${title}</span>
+            <h3>${score}% action fit</h3>
+            <p>${body}</p>
+            <div class="score-row">
+              <meter min="0" max="100" value="${score}"></meter>
+              <strong>${score}%</strong>
+            </div>
+          </article>
+        `).join("");
+
+        $("pricingRows").innerHTML = s.pricing.map(([sku, current, ai, reason, gm]) => {
+          const currentNum = Number(current.replace("$", ""));
+          const aiNum = Number(ai.replace("$", ""));
+          const klass = aiNum >= currentNum ? "delta-up" : "delta-down";
+          return `<tr>
+            <td><strong>${sku}</strong></td>
+            <td>${current}</td>
+            <td class="${klass}">${ai}</td>
+            <td>${reason}</td>
+            <td>${gm}</td>
+          </tr>`;
+        }).join("");
+
+        $("pricingGuardrails").innerHTML = [
+          ["Legal", "No discriminatory pricing or protected-attribute segmentation."],
+          ["Brand", "Respect MAP, premium positioning, and campaign exclusions."],
+          ["Margin", `Block recommendations below ${state.floor}% GM unless approved by exception.`]
+        ].map(([title, body]) => `<article class="guardrail-card"><span>${title}</span><h3>Active</h3><p>${body}</p></article>`).join("");
+
+        $("promoGrid").innerHTML = s.promos.map(([title, body]) => `
+          <article class="sku-card">
+            <span>Promotion recommendation</span>
+            <h3>${title}</h3>
+            <p>${body}</p>
+          </article>
+        `).join("");
+
+        $("abDashboard").innerHTML = [
+          ["Variant A", "+5.8% conversion", "+1.4 pts GM", "2.1% returns"],
+          ["Variant B", "+8.9% AOV", "+2.6 pts GM", "1.8% returns"],
+          ["Control", "Baseline", "Baseline", "2.4% returns"]
+        ].map(([variant, conversion, gm, returns]) => `
+          <div class="ab-row">
+            <strong>${variant}</strong>
+            <span>${conversion}</span>
+            <span>${gm}</span>
+            <span>${returns}</span>
+          </div>
+        `).join("");
+
+        $("demandGrid").innerHTML = s.demand.map(([title, body]) => `
+          <article class="event-card">
+            <span>Demand signal</span>
+            <h3>${title}</h3>
+            <p>${body}</p>
+          </article>
+        `).join("");
+
+        $("miniChart").innerHTML = s.chart.map((height) => `<div class="bar" style="height: ${height}px;"></div>`).join("");
+        $("approvalState").textContent = state.approved ? "Approved" : "Draft";
+      }
+
+      function renderAudit() {
+        const entries = state.audit.length ? state.audit : [{ stamp: "--:--", message: "No AI actions captured yet." }];
+        $("auditLog").innerHTML = entries.map((entry) => `
+          <article class="event-card">
+            <span>${entry.stamp}</span>
+            <h3>Decision event</h3>
+            <p>${entry.message}</p>
+          </article>
+        `).join("");
+      }
+
+      function switchView(view) {
+        document.querySelectorAll(".nav-button").forEach((button) => {
+          button.classList.toggle("active", button.dataset.view === view);
+        });
+        document.querySelectorAll("[data-panel]").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.dataset.panel !== view);
+        });
+      }
+
+      document.querySelectorAll(".nav-button").forEach((button) => {
+        button.addEventListener("click", () => switchView(button.dataset.view));
+      });
+
+      $("categorySelect").addEventListener("change", (event) => {
+        state.category = event.target.value;
+        state.approved = false;
+        render();
+        addAudit(`Scenario generated for ${scenarios[state.category].name}`);
+      });
+
+      $("objectiveSelect").addEventListener("change", (event) => {
+        state.objective = event.target.value;
+        state.approved = false;
+        render();
+        addAudit(`Objective changed: ${event.target.options[event.target.selectedIndex].text}`);
+      });
+
+      $("modelSelect").addEventListener("change", (event) => {
+        addAudit(`Model lane selected: ${event.target.options[event.target.selectedIndex].text}`);
+      });
+
+      $("marginFloor").addEventListener("input", (event) => {
+        state.floor = Number(event.target.value);
+        render();
+      });
+
+      $("marginFloor").addEventListener("change", () => {
+        addAudit(`Margin floor updated to ${state.floor}%`);
+      });
+
+      $("refreshBtn").addEventListener("click", () => {
+        render();
+        addAudit("Signals refreshed from feature store, pricing, inventory, promo and POS feeds");
+      });
+
+      $("approveBtn").addEventListener("click", () => {
+        state.approved = true;
+        render();
+        addAudit("Category manager approved scenario for controlled activation");
+      });
+
+      $("rewriteBtn").addEventListener("click", () => {
+        $("copilotDraft").value = `CFO summary:\n\n${$("copilotDraft").value}\n\nFinancial lens: prioritize gross-margin improvement, vendor contribution, inventory velocity, and measurable A/B test uplift before national rollout.`;
+        addAudit("Copilot brief rewritten for CFO review");
+      });
+
+      $("addRiskBtn").addEventListener("click", () => {
+        if (!$("copilotDraft").value.includes("Risk notes:")) {
+          $("copilotDraft").value += "\n\nRisk notes: dynamic pricing must remain explainable and auditable; promotion decisions must measure cannibalization; recommendations must avoid protected-attribute targeting; inventory actions should be validated against OMS and distributor latency.";
+          addAudit("Risk notes appended to copilot brief");
+        }
+      });
+
+      render();
+      addAudit("Initial AI cockpit loaded with guarded decisioning");
+    </script>
+  </body>
+</html>
